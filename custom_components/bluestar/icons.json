@@ -1,9 +1,23 @@
 {
   "entity": {
+    "switch": {
+      "display": {
+        "default": "mdi:television-ambient-light"
+      },
+      "mute": {
+        "default": "mdi:volume-off"
+      }
+    },
     "sensor": {
-      "compressor_runtime": { "default": "mdi:timer-cog-outline" },
-      "indoor_runtime": { "default": "mdi:timer-outline" },
-      "bluscore": { "default": "mdi:star-shooting-outline" }
+      "compressor_runtime": {
+        "default": "mdi:timer-cog-outline"
+      },
+      "indoor_runtime": {
+        "default": "mdi:timer-outline"
+      },
+      "bluscore": {
+        "default": "mdi:star-shooting-outline"
+      }
     },
     "climate": {
       "air_conditioner": {

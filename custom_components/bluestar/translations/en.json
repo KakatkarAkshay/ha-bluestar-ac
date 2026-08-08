@@ -1,13 +1,31 @@
 {
   "entity": {
     "binary_sensor": {
-      "filter_alarm": { "name": "Filter" },
-      "error": { "name": "Error" }
+      "filter_alarm": {
+        "name": "Filter"
+      },
+      "error": {
+        "name": "Error"
+      }
+    },
+    "switch": {
+      "display": {
+        "name": "Display"
+      },
+      "mute": {
+        "name": "Mute"
+      }
     },
     "sensor": {
-      "compressor_runtime": { "name": "Compressor runtime" },
-      "indoor_runtime": { "name": "Indoor unit runtime" },
-      "bluscore": { "name": "BluScore" }
+      "compressor_runtime": {
+        "name": "Compressor runtime"
+      },
+      "indoor_runtime": {
+        "name": "Indoor unit runtime"
+      },
+      "bluscore": {
+        "name": "BluScore"
+      }
     },
     "climate": {
       "air_conditioner": {

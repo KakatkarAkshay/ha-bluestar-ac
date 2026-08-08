@@ -36,6 +36,12 @@ Home Assistant needs to be on the same network as your air conditioners.
 | Fan speed | auto, quiet, low, medium, high, turbo |
 | Vertical swing | sweep, stop, or one of five fixed angles |
 | Horizontal swing | sweep or stop |
+| Display | on, off |
+| Mute | on, off |
+
+Alongside the climate entity you get a filter warning, an error indicator, and compressor
+and indoor unit runtime. Wi-Fi signal, PM2.5 and BluScore are there too, disabled by
+default.
 
 The current room temperature is reported too, and changes made on the remote or in the
 Blue Star app show up within a few seconds.
