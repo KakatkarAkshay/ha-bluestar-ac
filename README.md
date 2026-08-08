@@ -9,7 +9,7 @@ Everything after that happens locally — no cloud connection while it runs.
 
 ### HACS
 
-1. Add `https://github.com/abyssal-labs/bluestar-hacs` as a custom repository of type
+1. Add `https://github.com/abyssal-labs/ha-bluestar-ac` as a custom repository of type
    **Integration**.
 2. Install **Blue Star AC** and restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and search for *Blue Star AC*.

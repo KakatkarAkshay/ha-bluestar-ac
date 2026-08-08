@@ -3,10 +3,10 @@
   "name": "Blue Star AC",
   "codeowners": ["@abyssal-labs"],
   "config_flow": true,
-  "documentation": "https://github.com/abyssal-labs/bluestar-hacs",
+  "documentation": "https://github.com/abyssal-labs/ha-bluestar-ac",
   "integration_type": "hub",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/abyssal-labs/bluestar-hacs/issues",
+  "issue_tracker": "https://github.com/abyssal-labs/ha-bluestar-ac/issues",
   "requirements": [],
   "version": "0.1.0"
 }
