@@ -12,6 +12,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady, HomeAssistantError
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import (
@@ -71,6 +72,7 @@ class BlueStarDevice:
     send_mode: str = SEND_MODE_APP
     state: dict[str, Any] = field(default_factory=_initial_state)
     last_seen_at: float | None = None
+    firmware: str | None = None
 
     @property
     def key(self) -> bytes:
@@ -186,7 +188,20 @@ class BlueStarHub:
 
         device.state.update(packet)
         device.last_seen_at = time.monotonic()
+        self._update_firmware(device)
         coordinator.publish_state()
+
+    @callback
+    def _update_firmware(self, device: BlueStarDevice) -> None:
+        firmware = device.state.get("fv")
+        if not firmware or device.firmware == firmware:
+            return
+
+        device.firmware = str(firmware)
+        registry = dr.async_get(self.hass)
+        entry = registry.async_get_device(identifiers={(DOMAIN, device.thing_id)})
+        if entry:
+            registry.async_update_device(entry.id, sw_version=device.firmware)
 
     @callback
     def _persist_ip(self, device: BlueStarDevice) -> None:

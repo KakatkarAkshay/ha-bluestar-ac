@@ -23,6 +23,7 @@ class BlueStarEntity(CoordinatorEntity[BlueStarDeviceCoordinator]):
             manufacturer=MANUFACTURER,
             model=MODEL,
             serial_number=self.device.thing_id,
+            sw_version=self.device.firmware,
         )
 
     @property

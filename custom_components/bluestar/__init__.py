@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import BlueStarHub
 
-PLATFORMS: list[Platform] = [Platform.CLIMATE]
+PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CLIMATE, Platform.SENSOR]
 
 type BlueStarConfigEntry = ConfigEntry[BlueStarHub]
 

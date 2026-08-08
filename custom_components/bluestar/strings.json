@@ -1,5 +1,14 @@
 {
   "entity": {
+    "binary_sensor": {
+      "filter_alarm": { "name": "Filter" },
+      "error": { "name": "Error" }
+    },
+    "sensor": {
+      "compressor_runtime": { "name": "Compressor runtime" },
+      "indoor_runtime": { "name": "Indoor unit runtime" },
+      "bluscore": { "name": "BluScore" }
+    },
     "climate": {
       "air_conditioner": {
         "state_attributes": {
