@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "climate": {
+      "air_conditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "quiet": "mdi:volume-off",
+              "turbo": "mdi:wind-power"
+            }
+          },
+          "swing_mode": {
+            "state": {
+              "fixed_upper": "mdi:arrow-up",
+              "fixed_upper_middle": "mdi:arrow-top-right",
+              "fixed_middle": "mdi:arrow-right",
+              "fixed_lower_middle": "mdi:arrow-bottom-right",
+              "fixed_lower": "mdi:arrow-down"
+            }
+          }
+        }
+      }
+    }
+  }
+}

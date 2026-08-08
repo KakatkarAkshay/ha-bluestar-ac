@@ -1,0 +1,68 @@
+{
+  "entity": {
+    "climate": {
+      "air_conditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "quiet": "Quiet",
+              "turbo": "Turbo"
+            }
+          },
+          "swing_mode": {
+            "state": {
+              "fixed_upper": "Fixed upper",
+              "fixed_upper_middle": "Fixed upper middle",
+              "fixed_middle": "Fixed middle",
+              "fixed_lower_middle": "Fixed lower middle",
+              "fixed_lower": "Fixed lower"
+            }
+          }
+        }
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Blue Star account",
+        "description": "Sign in once so Home Assistant can look up your air conditioners and their device tokens. After setup the integration talks to the ACs on your local network only.",
+        "data": {
+          "auth_id": "Email address or 10-digit phone number",
+          "password": "Password"
+        }
+      },
+      "devices": {
+        "title": "Choose air conditioners",
+        "description": "Select the air conditioners to add to Home Assistant.",
+        "data": {
+          "selected_thing_ids": "Air conditioners"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter your Blue Star password",
+        "description": "The password for {auth_id} is no longer accepted.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Blue Star. Check your internet connection and try again.",
+      "invalid_auth": "Blue Star rejected those credentials.",
+      "no_devices": "No air conditioners were found on this Blue Star account."
+    },
+    "abort": {
+      "already_configured": "This Blue Star account is already set up.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Air conditioner addresses",
+        "description": "Leave a field empty to let Home Assistant learn the address from the air conditioner's own network broadcasts."
+      }
+    }
+  }
+}
