@@ -123,7 +123,6 @@ class BlueStarClimate(BlueStarEntity, ClimateEntity):
     _attr_swing_horizontal_modes = [SWING_HORIZONTAL_OFF, SWING_HORIZONTAL_ON]
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
-        | ClimateEntityFeature.FAN_MODE
         | ClimateEntityFeature.SWING_MODE
         | ClimateEntityFeature.SWING_HORIZONTAL_MODE
         | ClimateEntityFeature.TURN_ON
@@ -165,6 +164,13 @@ class BlueStarClimate(BlueStarEntity, ClimateEntity):
         if parse_int(self._state.get("pow"), 0) != 1:
             return HVACAction.OFF
         return HVAC_ACTIONS.get(self._device_mode, HVACAction.IDLE)
+
+    @property
+    def supported_features(self) -> ClimateEntityFeature:
+        features = self._attr_supported_features
+        if self.hvac_mode in (HVACMode.COOL, HVACMode.FAN_ONLY):
+            features |= ClimateEntityFeature.FAN_MODE
+        return features
 
     @property
     def fan_mode(self) -> str:
